@@ -1,0 +1,5 @@
+target/
+.netbeans/
+nbactions.xml
+*.class
+*.log
