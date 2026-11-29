@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "gift")
+@Check(constraints = "price > 0 AND stock_quantity >= 0")
 public class Gift {
 
     @Id
