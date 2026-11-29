@@ -1,0 +1,53 @@
+package giftshop.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "order_item")
+public class OrderItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "order_item_id")
+    private Integer orderItemId;
+
+    @Column(name = "item_quantity", nullable = false)
+    private Integer itemQuantity;
+
+    @Column(name = "item_price", nullable = false, precision = 10, scale = 2)
+    private BigDecimal itemPrice;
+
+    @ManyToOne
+    @JoinColumn(name = "order_id", nullable = false)
+    private Orders orders;
+
+    @ManyToOne
+    @JoinColumn(name = "gift_id", nullable = false)
+    private Gift gift;
+
+    @OneToMany(mappedBy = "orderItem", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Customization> customizations = new ArrayList<>();
+
+    public OrderItem() {}
+
+    public Integer getOrderItemId() { return orderItemId; }
+    public void setOrderItemId(Integer orderItemId) { this.orderItemId = orderItemId; }
+
+    public Integer getItemQuantity() { return itemQuantity; }
+    public void setItemQuantity(Integer itemQuantity) { this.itemQuantity = itemQuantity; }
+
+    public BigDecimal getItemPrice() { return itemPrice; }
+    public void setItemPrice(BigDecimal itemPrice) { this.itemPrice = itemPrice; }
+
+    public Orders getOrders() { return orders; }
+    public void setOrders(Orders orders) { this.orders = orders; }
+
+    public Gift getGift() { return gift; }
+    public void setGift(Gift gift) { this.gift = gift; }
+
+    public List<Customization> getCustomizations() { return customizations; }
+    public void setCustomizations(List<Customization> customizations) { this.customizations = customizations; }
+}
