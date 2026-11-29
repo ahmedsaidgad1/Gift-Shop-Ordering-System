@@ -14,11 +14,11 @@ public class OrderItem {
     @Column(name = "order_item_id")
     private Integer orderItemId;
 
-    @Column(name = "item_quantity", nullable = false)
-    private Integer itemQuantity;
+    @Column(name = "unit_price", nullable = false, precision = 10, scale = 2)
+    private BigDecimal unitPrice;
 
-    @Column(name = "item_price", nullable = false, precision = 10, scale = 2)
-    private BigDecimal itemPrice;
+    @Column(name = "quantity", nullable = false)
+    private Integer quantity;
 
     @ManyToOne
     @JoinColumn(name = "order_id", nullable = false)
@@ -36,11 +36,11 @@ public class OrderItem {
     public Integer getOrderItemId() { return orderItemId; }
     public void setOrderItemId(Integer orderItemId) { this.orderItemId = orderItemId; }
 
-    public Integer getItemQuantity() { return itemQuantity; }
-    public void setItemQuantity(Integer itemQuantity) { this.itemQuantity = itemQuantity; }
+    public BigDecimal getUnitPrice() { return unitPrice; }
+    public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
 
-    public BigDecimal getItemPrice() { return itemPrice; }
-    public void setItemPrice(BigDecimal itemPrice) { this.itemPrice = itemPrice; }
+    public Integer getQuantity() { return quantity; }
+    public void setQuantity(Integer quantity) { this.quantity = quantity; }
 
     public Orders getOrders() { return orders; }
     public void setOrders(Orders orders) { this.orders = orders; }
