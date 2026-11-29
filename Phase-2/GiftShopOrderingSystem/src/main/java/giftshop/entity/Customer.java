@@ -22,10 +22,10 @@ public class Customer {
     @Column(name = "street", nullable = false, length = 100)
     private String street;
 
-    @Column(name = "city", nullable = false, length = 100)
+    @Column(name = "city", nullable = false, length = 50)
     private String city;
 
-    @Column(name = "building_num", nullable = false, length = 30)
+    @Column(name = "building_num", nullable = false, length = 20)
     private String buildingNum;
 
     @Column(name = "email", nullable = false, unique = true, length = 100)

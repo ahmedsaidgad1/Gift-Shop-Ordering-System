@@ -1,6 +1,7 @@
 package giftshop.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Check;
 import java.math.BigDecimal;
 
 @Entity

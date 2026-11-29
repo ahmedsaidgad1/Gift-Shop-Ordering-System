@@ -3,6 +3,7 @@ package giftshop.entity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.hibernate.annotations.Check;
 
 @Entity
 @Check(constraints = "delivery_fee >= 0")
