@@ -1,29 +1,21 @@
 package giftshop;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
+import giftshop.seed.DataSeeder;
+import giftshop.util.JPAUtil;
 
 public class GiftShopOrderingSystem {
 
     public static void main(String[] args) {
-        EntityManagerFactory emf = null;
-        EntityManager em = null;
+        System.out.println("=== Starting Gift Shop Ordering System ===");
 
         try {
-            emf = Persistence.createEntityManagerFactory("GiftShopPU");
-            em = emf.createEntityManager();
-            System.out.println("Connected successfully! All 10 tables have been created in PostgreSQL.");
+            DataSeeder.seed();
+            System.out.println("=== Process Completed Successfully ===");
         } catch (Exception e) {
-            System.err.println("Connection or Schema Generation failed:");
+            System.err.println("Application execution failed:");
             e.printStackTrace();
         } finally {
-            if (em != null && em.isOpen()) {
-                em.close();
-            }
-            if (emf != null && emf.isOpen()) {
-                emf.close();
-            }
+            JPAUtil.shutdown();
         }
     }
 }
