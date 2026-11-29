@@ -20,13 +20,13 @@ public class Orders {
     @Column(name = "order_status", length = 30)
     private String orderStatus;
 
-    @Column(name = "shipping_street", nullable = false, length = 100)
+    @Column(name = "shipping_street", length = 100)
     private String shippingStreet;
 
-    @Column(name = "shipping_city", nullable = false, length = 50)
+    @Column(name = "shipping_city", length = 50)
     private String shippingCity;
 
-    @Column(name = "shipping_building_num", nullable = false, length = 20)
+    @Column(name = "shipping_building_num", length = 20)
     private String shippingBuildingNum;
 
     // Many Orders -> One Customer
