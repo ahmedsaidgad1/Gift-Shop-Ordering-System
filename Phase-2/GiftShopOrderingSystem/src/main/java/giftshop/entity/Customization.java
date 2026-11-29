@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "customization")
+@Check(constraints = "additional_cost >= 0")
 public class Customization {
 
     @Id
@@ -22,7 +23,7 @@ public class Customization {
     private String wrappingStyle;
 
     @Column(name = "additional_cost", precision = 10, scale = 2)
-    private BigDecimal additionalCost;
+    private BigDecimal additionalCost = BigDecimal.ZERO;
 
     @ManyToOne
     @JoinColumn(name = "order_item_id", nullable = false)

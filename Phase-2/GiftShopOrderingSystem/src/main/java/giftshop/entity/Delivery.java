@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
+@Check(constraints = "delivery_fee >= 0")
 @Table(name = "delivery")
 public class Delivery {
 
@@ -17,13 +18,13 @@ public class Delivery {
     private LocalDate deliveryDate;
 
     @Column(name = "delivery_status", length = 30)
-    private String deliveryStatus;
+    private String deliveryStatus = "preparing";
 
     @Column(name = "tracking_number", length = 50, unique = true)
     private String trackingNumber;
 
     @Column(name = "delivery_fee", precision = 10, scale = 2)
-    private BigDecimal deliveryFee;
+    private BigDecimal deliveryFee = BigDecimal.ZERO;
 
     @OneToOne
     @JoinColumn(name = "order_id", nullable = false, unique = true)

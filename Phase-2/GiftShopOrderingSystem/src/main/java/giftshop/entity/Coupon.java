@@ -10,7 +10,7 @@ import org.hibernate.annotations.Check;
 @Check(constraints =
     "discount_value > 0 AND " +
     "(usage_limit IS NULL OR usage_limit > 0) AND " +
-    "(discount_type IS NULL OR discount_type IN ('Percentage', 'Fixed')) AND " +
+    "(discount_type IS NULL OR discount_type IN ('percentage', 'fixed')) AND " +
     "minimum_order_amount >= 0 AND " +
     "expiry_date >= start_date"
 )

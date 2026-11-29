@@ -7,6 +7,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "order_item")
+@Check(constraints = "unit_price > 0 AND quantity > 0")
 public class OrderItem {
 
     @Id

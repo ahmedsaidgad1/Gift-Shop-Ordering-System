@@ -6,6 +6,11 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "payment")
+@Check(constraints =
+    "payment_status IN ('success', 'failed', 'pending') AND " +
+    "payment_method IN ('credit card', 'paypal', 'cash on delivery') AND " +
+    "amount > 0"
+)
 public class Payment {
 
     @Id
@@ -14,7 +19,7 @@ public class Payment {
     private Integer paymentId;
 
     @Column(name = "payment_date")
-    private LocalDate paymentDate;
+    private LocalDate paymentDate = LocalDate.now();
 
     @Column(name = "payment_status", length = 30)
     private String paymentStatus;
@@ -22,7 +27,7 @@ public class Payment {
     @Column(name = "payment_method", length = 30)
     private String paymentMethod;
 
-    @Column(name = "amount", precision = 10, scale = 2)
+    @Column(name = "amount", nullable = false, precision = 10, scale = 2)
     private BigDecimal amount;
 
     @ManyToOne

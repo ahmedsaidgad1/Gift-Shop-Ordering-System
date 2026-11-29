@@ -7,6 +7,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "orders")
+@Check(constraints = "order_status IN ('pending', 'processing', 'shipped', 'delivered', 'cancelled')")
 public class Orders {
 
     @Id
@@ -15,18 +16,18 @@ public class Orders {
     private Integer orderId;
 
     @Column(name = "order_date", nullable = false)
-    private LocalDate orderDate;
+    private LocalDate orderDate = LocalDate.now();
 
     @Column(name = "order_status", length = 30)
-    private String orderStatus;
+    private String orderStatus = "pending";
 
-    @Column(name = "shipping_street", length = 100)
+    @Column(name = "shipping_street", nullable = false, length = 100)
     private String shippingStreet;
 
-    @Column(name = "shipping_city", length = 50)
+    @Column(name = "shipping_city", nullable = false, length = 50)
     private String shippingCity;
 
-    @Column(name = "shipping_building_num", length = 20)
+    @Column(name = "shipping_building_num", nullable = false, length = 20)
     private String shippingBuildingNum;
 
     // Many Orders -> One Customer
