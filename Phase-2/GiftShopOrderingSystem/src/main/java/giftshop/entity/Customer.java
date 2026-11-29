@@ -1,104 +1,74 @@
-package
-giftshop.entity;
+package giftshop.entity;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name="customer")
-public class Customer{
+@Table(name = "customer")
+public class Customer {
+
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Column(name="customer_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "customer_id")
     private Integer customerId;
-    @Column(name="fist_name",nullable=false,length=50)
-    private String fistName;
-    @Column(name="last_name",nullable=false,length=50)
-    private String lasttName;
-    @Column(name="street",nullable=false,length=100)
+
+    @Column(name = "first_name", nullable = false, length = 50)
+    private String firstName;
+
+    @Column(name = "last_name", nullable = false, length = 50)
+    private String lastName;
+
+    @Column(name = "street", nullable = false, length = 100)
     private String street;
-    @Column(name="city",nullable=false,length=100)
+
+    @Column(name = "city", nullable = false, length = 100)
     private String city;
-    @Column(name="building_num",nullable=false,length=30)
+
+    @Column(name = "building_num", nullable = false, length = 30)
     private String buildingNum;
-    @Column(name="email",nullable=false,length=100)
+
+    @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
-    @Column(name="registration_date")
-    private LocalDate registrationDate;
-    @OneToMany(mappedBy="customer")
-    private List<CustomerPhone>phones=new ArrayList<>();
-    public Customer(){}
-    public Integer getCustomerId() {
-    return customerId;
-}
 
-public void setCustomerId(Integer customerId) {
-    this.customerId = customerId;
-}
+    @Column(name = "registration_date", nullable = false)
+    private LocalDate registrationDate = LocalDate.now();
 
-public String getFirstName() {
-    return fistName;
-}
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CustomerPhone> phones = new ArrayList<>();
 
-public void setFirstName(String firstName) {
-    this.fistName = firstName;
-}
+    @OneToMany(mappedBy = "customer")
+    private List<Orders> orders = new ArrayList<>();
 
-public String getLastName() {
-    return lasttName;
-}
+    public Customer() {}
 
-public void setLastName(String lastName) {
-    this.lasttName = lastName;
-}
+    public Integer getCustomerId() { return customerId; }
+    public void setCustomerId(Integer customerId) { this.customerId = customerId; }
 
-public String getStreet() {
-    return street;
-}
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-public void setStreet(String street) {
-    this.street = street;
-}
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-public String getCity() {
-    return city;
-}
+    public String getStreet() { return street; }
+    public void setStreet(String street) { this.street = street; }
 
-public void setCity(String city) {
-    this.city = city;
-}
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
 
-public String getBuildingNum() {
-    return buildingNum;
-}
+    public String getBuildingNum() { return buildingNum; }
+    public void setBuildingNum(String buildingNum) { this.buildingNum = buildingNum; }
 
-public void setBuildingNum(String buildingNum) {
-    this.buildingNum = buildingNum;
-}
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-public String getEmail() {
-    return email;
-}
+    public LocalDate getRegistrationDate() { return registrationDate; }
+    public void setRegistrationDate(LocalDate registrationDate) { this.registrationDate = registrationDate; }
 
-public void setEmail(String email) {
-    this.email = email;
-}
+    public List<CustomerPhone> getPhones() { return phones; }
+    public void setPhones(List<CustomerPhone> phones) { this.phones = phones; }
 
-public LocalDate getRegistrationDate() {
-    return registrationDate;
+    public List<Orders> getOrders() { return orders; }
+    public void setOrders(List<Orders> orders) { this.orders = orders; }
 }
-
-public void setRegistrationDate(LocalDate registrationDate) {
-    this.registrationDate = registrationDate;
-}
-
-public List<CustomerPhone> getPhones() {
-    return phones;
-}
-
-public void setPhones(List<CustomerPhone> phones) {
-    this.phones = phones;
-}
-}
-    

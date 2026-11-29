@@ -1,8 +1,9 @@
 package giftshop.entity;
-
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import org.hibernate.annotations.Check;
 
 @Entity
@@ -10,7 +11,7 @@ import org.hibernate.annotations.Check;
 @Check(constraints =
     "discount_value > 0 AND " +
     "(usage_limit IS NULL OR usage_limit > 0) AND " +
-    "(discount_type IS NULL OR discount_type IN ('Percentage', 'Fixed')) AND " +
+    "(discount_type IS NULL OR discount_type IN ('percentage', 'fixed')) AND " +
     "minimum_order_amount >= 0 AND " +
     "expiry_date >= start_date"
 )
@@ -21,12 +22,10 @@ public class Coupon {
     @Column(name = "coupon_id")
     private Integer couponId;
 
-    @Column(name = "coupon_code",
-            nullable = false, unique = true, length = 50)
+    @Column(name = "coupon_code", nullable = false, unique = true, length = 50)
     private String couponCode;
 
-    @Column(name = "discount_value",
-            nullable = false, precision = 10, scale = 2)
+    @Column(name = "discount_value", nullable = false, precision = 10, scale = 2)
     private BigDecimal discountValue;
 
     @Column(name = "usage_limit")
@@ -41,9 +40,11 @@ public class Coupon {
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
 
-    @Column(name = "minimum_order_amount",
-            precision = 10, scale = 2)
+    @Column(name = "minimum_order_amount", precision = 10, scale = 2)
     private BigDecimal minimumOrderAmount = BigDecimal.ZERO;
+
+    @OneToMany(mappedBy = "coupon")
+    private List<Orders> orders = new ArrayList<>();
 
     public Coupon() {
     }
@@ -101,14 +102,4 @@ public class Coupon {
     }
 
     public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
-    }
-
-    public BigDecimal getMinimumOrderAmount() {
-        return minimumOrderAmount;
-    }
-
-    public void setMinimumOrderAmount(BigDecimal minimumOrderAmount) {
-        this.minimumOrderAmount = minimumOrderAmount;
-    }
-}
+        this.startDate
