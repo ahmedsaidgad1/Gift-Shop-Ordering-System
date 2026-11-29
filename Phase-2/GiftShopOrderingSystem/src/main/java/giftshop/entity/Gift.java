@@ -2,6 +2,9 @@ package giftshop.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import org.hibernate.annotations.Check;
 
 @Entity
 @Table(name = "gift")
@@ -28,6 +31,9 @@ public class Gift {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
+
+    @OneToMany(mappedBy = "gift")
+    private List<OrderItem> orderItems = new ArrayList<>();
 
     public Gift() {
     }
@@ -78,5 +84,13 @@ public class Gift {
 
     public void setCategory(Category category) {
         this.category = category;
+    }
+
+    public List<OrderItem> getOrderItems() {
+        return orderItems;
+    }
+
+    public void setOrderItems(List<OrderItem> orderItems) {
+        this.orderItems = orderItems;
     }
 }
