@@ -174,6 +174,14 @@ public class DataSeeder {
             cust1.setAdditionalCost(new BigDecimal("30.00"));
             em.persist(cust1);
 
+            Customization cust2 = new Customization();
+            cust2.setOrderItem(item2);
+            cust2.setCustomizationType("Gift Wrapping");
+            cust2.setWrappingStyle("Silver Premium");
+            cust2.setPersonalizedText("Best wishes!");
+            cust2.setAdditionalCost(new BigDecimal("20.00"));
+            em.persist(cust2);
+
             // 9. Payments
             Payment pay1 = new Payment();
             pay1.setOrders(o1);
@@ -213,10 +221,17 @@ public class DataSeeder {
 
         } catch (Exception e) {
             if (tx.isActive()) {
-                tx.rollback();
+                try {
+                    tx.rollback();
+                    System.err.println("Data seeding transaction rolled back.");
+                } catch (Exception rollbackError) {
+                    e.addSuppressed(rollbackError);
+                    System.err.println("Failed to roll back the data seeding transaction.");
+                }
             }
-            System.err.println("Error during data seeding:");
-            e.printStackTrace();
+
+            System.err.println("Data seeding failed.");
+            throw new IllegalStateException("Could not seed the Gift Shop database.", e);
         } finally {
             em.close();
         }
