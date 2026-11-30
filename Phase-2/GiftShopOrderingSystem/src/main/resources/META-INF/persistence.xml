@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="GiftShopPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>giftshop.entity.Category</class>
+        <class>giftshop.entity.Coupon</class>
+        <class>giftshop.entity.Customer</class>
+        <class>giftshop.entity.CustomerPhone</class>
+        <class>giftshop.entity.Customization</class>
+        <class>giftshop.entity.Delivery</class>
+        <class>giftshop.entity.Gift</class>
+        <class>giftshop.entity.OrderItem</class>
+        <class>giftshop.entity.Orders</class>
+        <class>giftshop.entity.Payment</class>
+
+        <properties>
+            <!-- إعدادات الاتصال بـ PostgreSQL -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/gift_shop_hibernate"/>
+            <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password" value="Your_Password"/>
+
+            <!-- إعدادات Hibernate لإنشاء الجداول أوتوماتيك -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
