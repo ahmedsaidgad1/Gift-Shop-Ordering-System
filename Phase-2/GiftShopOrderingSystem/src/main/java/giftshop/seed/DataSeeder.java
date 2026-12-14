@@ -14,7 +14,6 @@ public class DataSeeder {
         EntityTransaction tx = em.getTransaction();
 
         try {
-            // منع تكرار البيانات لو الداتابيز فيها بيانات فعلاً
             Long customerCount = em.createQuery("SELECT COUNT(c) FROM Customer c", Long.class).getSingleResult();
             if (customerCount > 0) {
                 System.out.println("Database already seeded. Skipping DataSeeder.");

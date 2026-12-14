@@ -1,4 +1,3 @@
--- 1. Standard View: Simplifies complex multi-table joins for complete order details
 CREATE OR REPLACE VIEW vw_order_full_details AS
 SELECT 
     o.order_id,
@@ -19,7 +18,6 @@ LEFT JOIN coupon cp ON o.coupon_id = cp.coupon_id
 LEFT JOIN payment p ON o.order_id = p.order_id
 LEFT JOIN delivery d ON o.order_id = d.order_id;
 
--- 2. Materialized View: Aggregates sales and revenue reporting data per gift category
 DROP MATERIALIZED VIEW IF EXISTS mv_category_sales_report;
 
 CREATE MATERIALIZED VIEW mv_category_sales_report AS
