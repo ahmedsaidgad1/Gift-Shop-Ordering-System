@@ -16,7 +16,7 @@ public class GiftShopOrderingSystem {
             System.out.println("\n=== Running Bonus Task 2: Update & Delete Operations ===");
             GiftMaintenanceService.updateGiftPriceAndStock(1, new BigDecimal("499.99"), 40);
 
-            GiftMaintenanceService.deleteCouponById(2);
+            GiftMaintenanceService.deleteCouponById(4);
 
             System.out.println("=== Process Completed Successfully ===");
         } catch (Exception e) {
