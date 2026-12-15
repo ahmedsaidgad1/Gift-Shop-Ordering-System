@@ -8,7 +8,7 @@ public class FlywayMigrationRunner {
         System.out.println("=== Starting Flyway Schema Migration ===");
 
         Flyway flyway = Flyway.configure()
-                .dataSource("jdbc:postgresql://localhost:5432/gift_shop_flyway", "postgres", "#Ahmed207")
+                .dataSource("jdbc:postgresql://localhost:5432/gift_shop_flyway", "postgres", "Your_Password")
                 .locations("classpath:db/migration")
                 .load();
 
